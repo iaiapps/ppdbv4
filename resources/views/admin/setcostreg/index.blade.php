@@ -31,7 +31,11 @@
                     @if ($student->user->hasRole(['akun_diterima', 'akun_diterima_catatan']))
                         <tr>
                             <td>{{ $loop->iteration }}</td>
-                            <td>{{ $student->full_name }}</td>
+                            <td>{{ $student->full_name }} <br>
+                                <span class="badge bg-{{ $student->user->branch_badge_class }} mt-1">
+                                    {{ $student->user->branch_short }}
+                                </span>
+                            </td>
                             <td>{{ $student->gender }}</td>
                             <td>{{ $student->cost_category->name ?? 'belum ditentukan' }}
                             </td>

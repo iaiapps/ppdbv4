@@ -4,6 +4,8 @@
             <th scope="col">#</th>
             <th scope="col">Cabang</th>
             <th scope="col">Nama Lengkap</th>
+            <th scope="col">Status</th>
+            <th scope="col">No HP</th>
             <th scope="col">Nama Panggilan</th>
             <th scope="col">Asal Sekolah</th>
             <th scope="col">Jenis Kelamin</th>
@@ -37,6 +39,8 @@
                 <td>{{ $loop->iteration }}</td>
                 <td>{{ $student->branch === 'sditharum_1' ? 'Harum 1' : 'Harum 2' }}</td>
                 <td>{{ $student->full_name }}</td>
+                <td>{{ $student->user->status_label }}</td>
+                <td>{{ $student->user->email_number }}</td>
                 <td>{{ $student->nick_name }}</td>
                 <td>{{ $student->school_origin }}</td>
                 <td>{{ $student->gender }}</td>

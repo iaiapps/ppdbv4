@@ -20,7 +20,7 @@ class StudentExport implements FromView
     public function view(): View
     {
         return view('admin.student.export', [
-            'students' => Student::all()
+            'students' => Student::with('user.roles')->get()
         ]);
     }
 }
