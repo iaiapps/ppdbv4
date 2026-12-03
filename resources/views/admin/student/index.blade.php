@@ -10,13 +10,16 @@
         <hr>
 
         <div class="d-flex gap-2 mb-3">
-            <a href="{{ route('student.index') }}" class="btn btn-sm {{ !request('branch') || request('branch') === 'all' ? 'btn-primary' : 'btn-outline-primary' }}">
+            <a href="{{ route('student.index') }}"
+                class="btn btn-sm {{ !request('branch') || request('branch') === 'all' ? 'btn-primary' : 'btn-outline-primary' }}">
                 Semua
             </a>
-            <a href="{{ route('student.index', ['branch' => 'sditharum_1']) }}" class="btn btn-sm {{ request('branch') === 'sditharum_1' ? 'btn-success' : 'btn-outline-success' }}">
+            <a href="{{ route('student.index', ['branch' => 'sditharum_1']) }}"
+                class="btn btn-sm {{ request('branch') === 'sditharum_1' ? 'btn-success' : 'btn-outline-success' }}">
                 Harum 1
             </a>
-            <a href="{{ route('student.index', ['branch' => 'sditharum_2']) }}" class="btn btn-sm {{ request('branch') === 'sditharum_2' ? 'btn-info' : 'btn-outline-info' }}">
+            <a href="{{ route('student.index', ['branch' => 'sditharum_2']) }}"
+                class="btn btn-sm {{ request('branch') === 'sditharum_2' ? 'btn-info' : 'btn-outline-info' }}">
                 Harum 2
             </a>
         </div>
@@ -55,7 +58,7 @@
                             ({{ $student->school_address }})
                         </td>
 
-                        <td>{{ $student->user->roles->first()?->name ?? '-' }}</td>
+                        <td>{{ $student->user->status_label }}</td>
                         <td>
                             <a onclick="return confirm('Apakah anda yakin untuk mengedit akun ini ?');"
                                 href="{{ route('student.edit', $student->id) }}"
@@ -75,6 +78,13 @@
                                     method="POST">
                                     @csrf
                                     <button type="submit" class="btn btn-success btn-sm w-100">terima</button>
+                                </form>
+                            </div>
+                            <div class="block mb-1">
+                                <form action="{{ route('student.accepted_note', ['id' => $student->user->id]) }}"
+                                    method="POST">
+                                    @csrf
+                                    <button type="submit" class="btn btn-warning btn-sm w-100">terima dg catatan</button>
                                 </form>
                             </div>
                             <div class="block">

@@ -33,6 +33,8 @@
             $status = 'menunggu';
         } elseif ($user->hasRole('akun_diterima')) {
             $status = 'diterima';
+        } elseif ($user->hasRole('akun_diterima_catatan')) {
+            $status = 'diterima_catatan';
         } elseif ($user->hasRole('akun_ditolak')) {
             $status = 'ditolak';
         } elseif ($user->hasRole('akun_mengundurkan_diri')) {
@@ -106,7 +108,7 @@
     @else
         <!-- ini menu untuk user -->
         <ul class="nav nav-pills nav-justified flex-row flex-md-column ">
-            @if ($status === 'menunggu' || $status === 'isi_formulir' || $status === 'diterima')
+            @if ($status === 'menunggu' || $status === 'isi_formulir' || $status === 'diterima' || $status === 'diterima_catatan')
                 <li class="nav-item my-0 my-md-1 mx-md-0 mx-1">
                     <a class="nav-link hover rounded text-center text-md-start
                 {{ Route::currentRouteName() == 'student.home' ? 'bg-menu' : '' }} "
@@ -131,7 +133,7 @@
                         <span class="d-none d-md-inline-block">Jadwal PPDB</span>
                         <small class="d-block d-md-none ">Jadwal PPDB</small></a>
                 </li>
-                @if ($status === 'diterima')
+                @if ($status === 'diterima' || $status === 'diterima_catatan')
                     <li class="nav-item my-0 my-md-1 mx-md-0 mx-1">
                         <a class="nav-link hover rounded text-center text-md-start
                 {{ Route::currentRouteName() == 'student.cost' ? 'bg-menu' : '' }}"

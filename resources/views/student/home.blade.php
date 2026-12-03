@@ -115,10 +115,26 @@
                     </a>
                 </div>
             </div>
+        @elseif (Auth::user()->hasRole('akun_diterima_catatan'))
+            <div class="bg-white rounded p-3 mb-3 text-center shadow-sm">
+                <p class="mb-2">Status PPDB</p>
+                <p class="my-1 text-dark bg-warning p-2 rounded fs-5 fw-bold">
+                    Selamat, ananda "Diterima dengan catatan" di {{ Auth::user()->branch_label }}
+                </p>
+            </div>
+            <div id="lanjut" class="bg-white rounded p-3 text-center shadow-sm">
+                <div class="text-center">
+                    <p class="fs-5 mb-2">Tahap selanjutnya adalah daftar ulang.</p>
+                    <p>Untuk melihat rincian biaya daftar ulang klik tombol dibawah</p>
+                    <a class="btn btn-orange w-75 my-4" href="{{ route('student.cost') }}">
+                        Lihat rincian biaya daftar ulang
+                    </a>
+                </div>
+            </div>
         @elseif (Auth::user()->hasRole('akun_ditolak'))
             <div class="bg-white rounded p-3 mb-3 text-center shadow-sm">
                 <p class="my-1 text-white bg-danger p-2 rounded fs-5">
-                    Mohon Maaf ananda Belum Diterima di {{ Auth::user()->branch_label }}
+                    Mohon Maaf ananda Tidak diterima di {{ Auth::user()->branch_label }}
                 </p>
             </div>
             <div class="bg-white rounded p-3 text-center shadow-sm">

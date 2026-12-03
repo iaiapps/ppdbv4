@@ -83,6 +83,7 @@ Route::middleware('auth')->group(function () {
             Route::post('notactive', [ActionController::class, 'notactive'])->name('user.notactive');
             //tombol helper action student
             Route::post('accepted', [ActionController::class, 'accepted'])->name('student.accepted');
+            Route::post('accepted-note', [ActionController::class, 'acceptedWithNote'])->name('student.accepted_note');
             Route::post('rejected', [ActionController::class, 'rejected'])->name('student.rejected');
             Route::post('retire', [ActionController::class, 'retire'])->name('student.retire');
 
@@ -130,7 +131,7 @@ Route::middleware('auth')->group(function () {
         Route::post('upload', [DocumentController::class, 'store'])->name('upload');
     });
 
-    Route::middleware('role:akun_aktif|akun_isi_formulir|akun_diterima|akun_ditolak|akun_mengundurkan_diri')->group(function () {
+    Route::middleware('role:akun_aktif|akun_isi_formulir|akun_diterima|akun_diterima_catatan|akun_ditolak|akun_mengundurkan_diri')->group(function () {
         // Route::prefix('student')->group(function () {
         // Route::get('upload_foto', [DocumentController::class, 'create'])->name('upload_foto');
         // Route::post('upload_foto', [DocumentController::class, 'store'])->name('upload_foto');

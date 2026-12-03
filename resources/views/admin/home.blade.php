@@ -72,7 +72,7 @@
                 <div class="d-block border-0 bg-secondary card h-100">
                     <div class="float-start bg-radiant2 text-white p-2">
                         <span class="display-5 px-3 ">
-                            {{ $akun_diterima }}
+                            {{ $akun_diterima + $akun_diterima_catatan }}
                         </span>
                     </div>
                     <div class="float-end text-white py-2 px-3 d-flex h-100 align-items-center">
@@ -88,7 +88,7 @@
                         </span>
                     </div>
                     <div class="float-end text-white py-2 px-3 d-flex h-100 align-items-center">
-                        <p class="fs-4 mb-0">Ditolak</p>
+                        <p class="fs-4 mb-0">Tidak diterima</p>
                     </div>
                 </div>
             </div>

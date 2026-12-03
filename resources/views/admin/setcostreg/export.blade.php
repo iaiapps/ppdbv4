@@ -15,7 +15,7 @@
                 <td>{{ $user->branch_label }}</td>
                 <td>{{ $user->student->full_name ?? '-' }}</td>
                 <td>{{ $user->email_number }}</td>
-                <td>{{ $user->roles->first()->name ?? '-' }}</td>
+                <td>{{ $user->status_label }}</td>
             </tr>
         @endforeach
     </tbody>

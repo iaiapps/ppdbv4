@@ -23,7 +23,7 @@
                 </thead>
                 <tbody>
                     @foreach ($students as $student)
-                        @if ($student->user->hasRole('akun_diterima'))
+                        @if ($student->user->hasRole(['akun_diterima', 'akun_diterima_catatan']))
                             <tr>
                                 <td>{{ $loop->iteration }}</td>
                                 <td>{{ $student->full_name }}</td>

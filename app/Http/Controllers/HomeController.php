@@ -62,13 +62,14 @@ class HomeController extends Controller
         }
 
         //jika pakai spatie
-        $roles = ['akun_dibuat', 'akun_aktif', 'akun_isi_formulir', 'akun_diterima', 'akun_ditolak', 'akun_mengundurkan_diri'];
+        $roles = ['akun_dibuat', 'akun_aktif', 'akun_isi_formulir', 'akun_diterima', 'akun_diterima_catatan', 'akun_ditolak', 'akun_mengundurkan_diri'];
         $roleCounts = User::role($roles)->get()->countBy(fn($u) => $u->getRoleNames()->first());
         $total = User::where('name', '!=', 'admin')->count();
         $akun_dibuat = $roleCounts['akun_dibuat'] ?? 0;
         $akun_aktif = $roleCounts['akun_aktif'] ?? 0;
         $akun_isi_formulir = $roleCounts['akun_isi_formulir'] ?? 0;
         $akun_diterima = $roleCounts['akun_diterima'] ?? 0;
+        $akun_diterima_catatan = $roleCounts['akun_diterima_catatan'] ?? 0;
         $akun_ditolak = $roleCounts['akun_ditolak'] ?? 0;
         $akun_mengundurkan_diri = $roleCounts['akun_mengundurkan_diri'] ?? 0;
 
@@ -78,7 +79,7 @@ class HomeController extends Controller
         $today = Carbon::now();
 
         if ($user->hasRole('admin')) {
-            return view('admin.home', compact('pengumuman', 'today', 'total', 'akun_dibuat', 'akun_aktif', 'akun_isi_formulir', 'akun_diterima', 'akun_ditolak', 'akun_mengundurkan_diri'));
+            return view('admin.home', compact('pengumuman', 'today', 'total', 'akun_dibuat', 'akun_aktif', 'akun_isi_formulir', 'akun_diterima', 'akun_diterima_catatan', 'akun_ditolak', 'akun_mengundurkan_diri'));
         } elseif ($user->hasRole('akun_dibuat')) {
             $landing = Setting::where('type', 'landing')->pluck('value', 'name');
             $contacts = Setting::where('type', 'kontak')->get();
@@ -86,7 +87,7 @@ class HomeController extends Controller
             return view('student.bridge', compact('user', 'landing', 'primaryWa'));
         } elseif ($user->hasRole('akun_aktif')) {
             return redirect()->route('student.create');
-        } elseif ($user->hasRole(['akun_isi_formulir', 'akun_diterima', 'akun_ditolak', 'akun_mengundurkan_diri'])) {
+        } elseif ($user->hasRole(['akun_isi_formulir', 'akun_diterima', 'akun_diterima_catatan', 'akun_ditolak', 'akun_mengundurkan_diri'])) {
             return redirect()->route('student.home', compact('user', 'pengumuman', 'today'));
         } elseif ($user->hasRole('akun_nonaktif')) {
             return redirect()->route('nonactive', compact('user', 'pengumuman', 'today'));

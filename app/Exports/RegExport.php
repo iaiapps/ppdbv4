@@ -10,7 +10,7 @@ class RegExport implements FromView
 {
     public function view(): View
     {
-        $users = User::role('akun_diterima')->get();
+        $users = User::role(['akun_diterima', 'akun_diterima_catatan'])->get();
         
         return view('admin.setcostreg.export', [
             'users' => $users

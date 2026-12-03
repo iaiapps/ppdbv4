@@ -31,6 +31,18 @@ class ActionController extends Controller
         return redirect()->route('student.index');
     }
 
+    // Function terima dengan catatan
+    public function acceptedWithNote(Request $request)
+    {
+        $validated = $request->validate([
+            'id' => 'required|exists:users,id',
+        ]);
+
+        $user = User::findOrFail($validated['id']);
+        $user->syncRoles('akun_diterima_catatan');
+        return redirect()->route('student.index');
+    }
+
     // Function tolak
     public function rejected(Request $request)
     {

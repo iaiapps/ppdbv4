@@ -77,7 +77,7 @@
                                     class="btn btn-success btn-sm mt-1"> notif</a>
                             @enddesktop
                         </td>
-                        <td>{{ $user->roles->first()?->name ?? '-' }}</td>
+                        <td>{{ $user->status_label }}</td>
                         <td>
                             {!! $user->document->where('type', 'upload_pembayaran')->first()
                                 ? $user->document->where('type', 'upload_pembayaran')->first()->created_at->isoFormat('DD/MM/YY - HH:mm')

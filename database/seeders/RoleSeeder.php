@@ -18,6 +18,7 @@ class RoleSeeder extends Seeder
             'akun_aktif',
             'akun_isi_formulir',
             'akun_diterima',
+            'akun_diterima_catatan',
             'akun_ditolak',
             'akun_mengundurkan_diri',
             'akun_nonaktif',

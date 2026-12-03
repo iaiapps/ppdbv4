@@ -81,4 +81,15 @@ class User extends Authenticatable
             default => 'secondary',
         };
     }
+
+    public function getStatusLabelAttribute(): string
+    {
+        $role = $this->roles->first()?->name;
+
+        return match ($role) {
+            'akun_diterima_catatan' => 'Diterima dengan catatan',
+            'akun_ditolak' => 'Tidak diterima',
+            default => $role ?? '-',
+        };
+    }
 }
