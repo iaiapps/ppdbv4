@@ -277,6 +277,11 @@ class StudentController extends Controller
         }
 
         $student->delete();
+
+        if (request()->expectsJson()) {
+            return response()->json(['success' => true, 'deleted' => true]);
+        }
+
         return redirect()->route('student.index');
     }
 

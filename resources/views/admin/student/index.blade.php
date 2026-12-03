@@ -42,7 +42,7 @@
             </thead>
             <tbody>
                 @foreach ($students as $student)
-                    <tr>
+                    <tr class="student-row" data-user-id="{{ $student->user->id }}">
                         <td>{{ $loop->iteration }}</td>
                         <td>{{ $student->full_name }} <br>
                             <span class="btn btn-sm btn-outline-primary py-0">
@@ -58,7 +58,7 @@
                             ({{ $student->school_address }})
                         </td>
 
-                        <td>{{ $student->user->status_label }}</td>
+                        <td class="status-cell">{{ $student->user->status_label }}</td>
                         <td>
                             <a onclick="return confirm('Apakah anda yakin untuk mengedit akun ini ?');"
                                 href="{{ route('student.edit', $student->id) }}"
@@ -66,7 +66,10 @@
                             </a>
 
                             <div class="block mb-1">
-                                <form action="{{ route('student.retire', ['id' => $student->user->id]) }}" method="POST">
+                                <form action="{{ route('student.retire', ['id' => $student->user->id]) }}" method="POST"
+                                    data-ajax-action
+                                    data-title="Konfirmasi Undur Diri"
+                                    data-confirm="Apakah anda yakin menandai peserta ini mengundurkan diri?">
                                     @csrf
                                     <button type="submit" class="btn btn-secondary btn-sm w-100">undur</button>
                                 </form>
@@ -75,21 +78,27 @@
                         <td>
                             <div class="block mb-1">
                                 <form action="{{ route('student.accepted', ['id' => $student->user->id]) }}"
-                                    method="POST">
+                                    method="POST" data-ajax-action
+                                    data-title="Konfirmasi Terima"
+                                    data-confirm="Apakah anda yakin menerima pendaftar ini?">
                                     @csrf
                                     <button type="submit" class="btn btn-success btn-sm w-100">terima</button>
                                 </form>
                             </div>
                             <div class="block mb-1">
                                 <form action="{{ route('student.accepted_note', ['id' => $student->user->id]) }}"
-                                    method="POST">
+                                    method="POST" data-ajax-action
+                                    data-title="Konfirmasi Terima dengan Catatan"
+                                    data-confirm="Apakah anda yakin menerima pendaftar ini dengan catatan?">
                                     @csrf
                                     <button type="submit" class="btn btn-warning btn-sm w-100">terima dg catatan</button>
                                 </form>
                             </div>
                             <div class="block">
                                 <form action="{{ route('student.rejected', ['id' => $student->user->id]) }}"
-                                    method="POST">
+                                    method="POST" data-ajax-action
+                                    data-title="Konfirmasi Tolak"
+                                    data-confirm="Apakah anda yakin menolak pendaftar ini?">
                                     @csrf
                                     <button type="submit" class="btn btn-danger btn-sm w-100">tolak</button>
                                 </form>
@@ -98,8 +107,10 @@
                         <td class="text-center">
                             <form class="d-inline-block" data-bs-toggle="tooltip" data-bs-placement="top"
                                 data-bs-title="Delete"
-                                onsubmit="return confirm('Apakah anda yakin untuk menghapus data ?');"
-                                action="{{ route('student.destroy', $student->id) }}" method="post" class="d-inline">
+                                action="{{ route('student.destroy', $student->id) }}" method="post"
+                                data-ajax-action
+                                data-title="Konfirmasi Hapus"
+                                data-confirm="Apakah anda yakin menghapus data ini?">
                                 @csrf
                                 @method('delete')
                                 <button type="submit" class="btn btn-danger btn-sm">
@@ -114,6 +125,23 @@
         </table>
 
     </div>
+
+    <div class="modal fade" id="confirmActionModal" tabindex="-1" aria-labelledby="confirmActionModalLabel"
+        aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="confirmActionModalLabel">Konfirmasi</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
+                </div>
+                <div class="modal-body" id="confirmActionBody">Apakah anda yakin?</div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary btn-sm" data-bs-dismiss="modal">Batal</button>
+                    <button type="button" class="btn btn-primary btn-sm" id="confirmActionBtn">Ya, lanjutkan</button>
+                </div>
+            </div>
+        </div>
+    </div>
 @endsection
 @include('layouts.partial.scripts')
 
@@ -123,6 +151,113 @@
             $('#table').DataTable({
                 "pageLength": 50,
                 "responsive": true
+            });
+        });
+
+        document.addEventListener('DOMContentLoaded', function() {
+            const modalEl = document.getElementById('confirmActionModal');
+            if (!modalEl) return;
+
+            const actionModal = new bootstrap.Modal(modalEl);
+            const titleEl = document.getElementById('confirmActionModalLabel');
+            const bodyEl = document.getElementById('confirmActionBody');
+            const confirmBtn = document.getElementById('confirmActionBtn');
+            let pendingForm = null;
+
+            function showToast(message, isError) {
+                const wrap = document.createElement('div');
+                wrap.className = 'position-fixed top-0 end-0 p-3';
+                wrap.style.zIndex = '1080';
+
+                const alert = document.createElement('div');
+                alert.className = 'alert ' + (isError ? 'alert-danger' : 'alert-success') +
+                    ' alert-dismissible fade show shadow-sm mb-2';
+                alert.setAttribute('role', 'alert');
+                alert.appendChild(document.createTextNode(message));
+
+                const closeBtn = document.createElement('button');
+                closeBtn.type = 'button';
+                closeBtn.className = 'btn-close';
+                closeBtn.setAttribute('data-bs-dismiss', 'alert');
+                closeBtn.setAttribute('aria-label', 'Tutup');
+                alert.appendChild(closeBtn);
+
+                wrap.appendChild(alert);
+                document.body.appendChild(wrap);
+                setTimeout(() => wrap.remove(), 3500);
+            }
+
+            document.querySelectorAll('form[data-ajax-action]').forEach(function(form) {
+                form.addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    pendingForm = form;
+                    titleEl.textContent = form.dataset.title || 'Konfirmasi';
+                    bodyEl.textContent = form.dataset.confirm || 'Apakah anda yakin?';
+                    actionModal.show();
+                });
+            });
+
+            confirmBtn.addEventListener('click', async function() {
+                if (!pendingForm) return;
+
+                const form = pendingForm;
+                const original = confirmBtn.innerHTML;
+                confirmBtn.disabled = true;
+                confirmBtn.innerHTML =
+                    '<span class="spinner-border spinner-border-sm me-1"></span>Memproses...';
+
+                try {
+                    const response = await fetch(form.action, {
+                        method: 'POST',
+                        headers: {
+                            'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').content,
+                            'X-Requested-With': 'XMLHttpRequest',
+                            'Accept': 'application/json'
+                        },
+                        body: new FormData(form)
+                    });
+
+                    const data = await response.json().catch(() => ({}));
+
+                    if (!response.ok || !data.success) {
+                        const msg = response.status === 419 ?
+                            'Sesi berakhir. Silakan refresh halaman.' :
+                            (data.message || 'Gagal memproses. Silakan coba lagi.');
+                        throw new Error(msg);
+                    }
+
+                    actionModal.hide();
+                    const tr = form.closest('tr');
+
+                    if (data.deleted && tr) {
+                        let dt = null;
+                        if (window.jQuery && jQuery.fn.DataTable) {
+                            dt = jQuery('#table').DataTable();
+                        }
+                        if (dt) {
+                            dt.row(tr).remove().draw(false);
+                        } else {
+                            tr.remove();
+                        }
+                        showToast('Data berhasil dihapus.');
+                    } else if (tr) {
+                        const statusCell = tr.querySelector('.status-cell');
+                        if (statusCell && data.label) {
+                            statusCell.textContent = data.label;
+                        }
+                        // Nonaktifkan tombol aksi yang baru saja dipakai
+                        form.querySelectorAll('button').forEach(function(btn) {
+                            btn.disabled = true;
+                        });
+                        showToast('Status diperbarui: ' + (data.label || ''));
+                    }
+                } catch (err) {
+                    showToast(err.message || 'Terjadi kesalahan.', true);
+                } finally {
+                    confirmBtn.disabled = false;
+                    confirmBtn.innerHTML = original;
+                    pendingForm = null;
+                }
             });
         });
     </script>

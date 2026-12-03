@@ -28,7 +28,7 @@ class ActionController extends Controller
 
         $user = User::findOrFail($validated['id']);
         $user->syncRoles('akun_diterima');
-        return redirect()->route('student.index');
+        return $this->respondAction($request, $user, 'student.index');
     }
 
     // Function terima dengan catatan
@@ -40,7 +40,7 @@ class ActionController extends Controller
 
         $user = User::findOrFail($validated['id']);
         $user->syncRoles('akun_diterima_catatan');
-        return redirect()->route('student.index');
+        return $this->respondAction($request, $user, 'student.index');
     }
 
     // Function tolak
@@ -52,7 +52,7 @@ class ActionController extends Controller
 
         $user = User::findOrFail($validated['id']);
         $user->syncRoles('akun_ditolak');
-        return redirect()->route('student.index');
+        return $this->respondAction($request, $user, 'student.index');
     }
 
     // Function undur diri
@@ -64,7 +64,22 @@ class ActionController extends Controller
 
         $user = User::findOrFail($validated['id']);
         $user->syncRoles('akun_mengundurkan_diri');
-        return redirect()->route('student.index');
+        return $this->respondAction($request, $user, 'student.index');
+    }
+
+    // Response untuk aksi dari halaman Students (AJAX atau redirect biasa)
+    private function respondAction(Request $request, User $user, string $route)
+    {
+        if ($request->expectsJson()) {
+            $user->unsetRelation('roles');
+
+            return response()->json([
+                'success' => true,
+                'label' => $user->status_label,
+            ]);
+        }
+
+        return redirect()->route($route);
     }
 
     // Function menonaktifkan akun
