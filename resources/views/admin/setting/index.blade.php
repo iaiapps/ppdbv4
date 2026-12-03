@@ -75,7 +75,7 @@
                             <tr>
                                 <td>
                                     Status Website
-                                    <br><small class="text-muted">Buka/Tutup PPDB</small>
+                                    <br><small class="text-muted">Buka/Tutup SPMB</small>
                                 </td>
                                 <td>
                                     <div class="form-check form-switch">

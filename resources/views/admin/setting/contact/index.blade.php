@@ -6,7 +6,7 @@
     @include('layouts.partial.name')
 
     <div class="bg-white rounded p-3 min-vh-100 ">
-        <p class="fs-4 text-center">Kontak Person PPDB SDIT Harum Jember</p>
+        <p class="fs-4 text-center">Kontak Person SPMB SDIT Harum Jember</p>
         <hr>
         <div class="table-responsive">
             <table id="table" class="table table-bordered rounded">

@@ -323,7 +323,7 @@
                     <p class="text-white mb-4 fs-5">
                         0853620127542 (Pak Firdaus)
                     </p>
-                    <a href="https://wa.me/62853620127542?text=Assalamualaikum%20Pak%20Firdaus%2C%20saya%20tertarik%20dengan%20PPDB%20Harum%202"
+                    <a href="https://wa.me/62853620127542?text=Assalamualaikum%20Pak%20Firdaus%2C%20saya%20tertarik%20dengan%20SPMB%20Harum%202"
                         target="_blank" class="btn btn-success btn-lg px-3 shadow-lg">
                         <i class="bi bi-whatsapp me-2"></i> Contact via WhatsApp
                     </a>

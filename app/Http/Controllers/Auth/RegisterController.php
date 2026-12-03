@@ -42,6 +42,15 @@ class RegisterController extends Controller
         $this->middleware('countdown');
     }
 
+    public function showRegistrationForm()
+    {
+        if (!session('branch')) {
+            return redirect()->route('branch.select');
+        }
+
+        return view('auth.register');
+    }
+
     /**
      * Get a validator for an incoming registration request.
      *

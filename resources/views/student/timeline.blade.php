@@ -8,7 +8,7 @@
         <a href="{{ url()->previous() }}" class="btn btn-sm btn-orange mb-3 text-white"> <i
                 class="bi bi-arrow-left-circle"></i>
             kembali</a>
-        <p class="text-center fs-5 mb-2">Jadwal PPDB SDIT Harum Jember</p>
+        <p class="text-center fs-5 mb-2">Jadwal SPMB {{ Auth::user()->branch_label }}</p>
         <div class="bg-orange p-1 text-white text-center rounded">
             <p class="m-0 p-1">Sekarang :
                 <span id="time"> 'time' </span>

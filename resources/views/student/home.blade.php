@@ -52,9 +52,9 @@
     <!-- Konten utama berdasarkan waktu dan role -->
     @if ($today->lt($tanggal_pengumuman) || Auth::user()->hasRole('akun_isi_formulir'))
         <div class="bg-white rounded p-3 mb-3 text-center shadow-sm">
-            <p class="mb-2">Status PPDB</p>
+            <p class="mb-2">Status SPMB</p>
             <p class="my-1 text-white bg-secondary p-2 rounded fs-5 fw-bold">
-                Menunggu Hasil Pengumuman PPDB
+                Menunggu Hasil Pengumuman SPMB
             </p>
         </div>
 
@@ -101,7 +101,7 @@
         <!-- Jika sudah melewati waktu pengumuman -->
         @if (Auth::user()->hasRole('akun_diterima'))
             <div class="bg-white rounded p-3 mb-3 text-center shadow-sm">
-                <p class="mb-2">Status PPDB</p>
+                <p class="mb-2">Status SPMB</p>
                 <p class="my-1 text-white bg-primary p-2 rounded fs-5 fw-bold">
                     Selamat, ananda "DITERIMA" di {{ Auth::user()->branch_label }}
                 </p>
@@ -117,7 +117,7 @@
             </div>
         @elseif (Auth::user()->hasRole('akun_diterima_catatan'))
             <div class="bg-white rounded p-3 mb-3 text-center shadow-sm">
-                <p class="mb-2">Status PPDB</p>
+                <p class="mb-2">Status SPMB</p>
                 <p class="my-1 text-dark bg-warning p-2 rounded fs-5 fw-bold">
                     Selamat, ananda "Diterima dengan catatan" di {{ Auth::user()->branch_label }}
                 </p>

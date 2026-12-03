@@ -8,11 +8,11 @@
             <div class="text-center bg-white p-3 py-5 rounded">
                 <div class="px-0 px-md-5 mb-4">
                     @php
-                        $branch = session('branch', 'sditharum_1');
+                        $branch = session('branch');
                         $logo = $branch === 'sditharum_2' ? 'img/harum2.jpg' : 'img/logoutama.svg';
                     @endphp
                     <img class="logo p-1 mb-3" src="{{ asset($logo) }}" alt="logosdit" />
-                    <h4>Buat Akun PPDB</h4>
+                    <h4>Buat Akun SPMB</h4>
                     @if (session('branch_name'))
                         <div class="alert alert-warning py-2 mb-3">
                             <i class="bi bi-building me-1"></i> <strong>{{ session('branch_name') }}</strong>
@@ -24,7 +24,7 @@
                 <div class="px-0 px-md-5">
                     <form action="{{ route('register') }}" method="POST">
                         @csrf
-                        <input type="hidden" name="branch" value="{{ session('branch', 'sditharum_1') }}">
+                        <input type="hidden" name="branch" value="{{ session('branch') }}">
                         {{-- name --}}
                         <div class="mb-3">
                             <input type="text" class="form-control  @error('name') is-invalid @enderror" name="name"

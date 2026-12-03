@@ -164,7 +164,7 @@
 
             const options = {
                 margin: 7,
-                filename: "Kwitansi PPDB.pdf",
+                filename: "Kwitansi SPMB.pdf",
                 image: {
                     type: "jpeg",
                     quality: 1

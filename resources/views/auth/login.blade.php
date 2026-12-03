@@ -29,7 +29,7 @@
                     </div>
                     <p class="fs-4 mb-0">Login Website SPMB SDIT Harapan Umat & Harapan Umat Nature Bilingual School</p>
                     <hr class="mb-2">
-                    <!-- <h1>ADMIN PPDB</h1> -->
+                    <!-- <h1>ADMIN SPMB</h1> -->
                     <form class="mt-4" action="{{ route('login') }}" method="POST">
                         @csrf
                         {{-- email atau nomor --}}

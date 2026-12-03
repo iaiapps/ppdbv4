@@ -37,7 +37,7 @@
         @foreach ($students as $student)
             <tr>
                 <td>{{ $loop->iteration }}</td>
-                <td>{{ $student->branch === 'sditharum_1' ? 'Harum 1' : 'Harum 2' }}</td>
+                <td>{{ $student->user->branch_short }}</td>
                 <td>{{ $student->full_name }}</td>
                 <td>{{ $student->user->status_label }}</td>
                 <td>{{ $student->user->email_number }}</td>

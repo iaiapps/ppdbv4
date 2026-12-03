@@ -17,7 +17,7 @@ class CheckCountdown
             $countdownDate = Carbon::parse($countdown->value);
             if (now()->lt($countdownDate)) {
                 return redirect()->route('landing')
-                    ->with('info', 'PPDB belum dibuka. Silakan tunggu hingga countdown berakhir.');
+                    ->with('info', 'SPMB belum dibuka. Silakan tunggu hingga countdown berakhir.');
             }
         }
 

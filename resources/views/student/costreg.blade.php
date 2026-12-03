@@ -9,6 +9,7 @@
         $contacts = Setting::where('type', 'kontak')->get();
         $financeWa = $contacts->first();
         $financeWaNumber = $financeWa ? ltrim($financeWa->value, '0') : '8113717716';
+        $landing = Setting::where('type', 'landing')->pluck('value', 'name');
     @endphp
 
     <div class="bg-white rounded p-3 min-vh-100 ">
@@ -80,8 +81,9 @@
                     <li class="list-group-item">Biaya daftar ulang di atas, sudah termasuk snack dan makan siang satu
                         bulan pertama. </li>
                     <li class="list-group-item">Pembayaran pertama minimal Rp 6.000.000, </li>
-                    <li class="list-group-item">Dibayarkan melalui transfer ke No. Rek. BSI 2005720055. a/n
-                        : SDIT HARAPAN UMAT </li>
+                    <li class="list-group-item">Dibayarkan melalui transfer ke No. Rek.
+                        {{ $landing['bank_name'] ?? 'BSI' }} {{ $landing['bank_number'] ?? '2005720055' }}. a/n
+                        {{ $landing['bank_account'] ?? 'SDIT HARAPAN UMAT' }} </li>
                     <li class="list-group-item">Konfirmasi pembayaran dengan melampirkan bukti transfer
                         dengan format: SPMB#nama pengirim#nama siswa. Dikirim ke <span><a class="btn btn-primary btn-sm"
                                 href="https://wa.me/62{{ $financeWaNumber }}">admin keuangan</a></span>

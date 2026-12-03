@@ -130,8 +130,8 @@
                 {{ Route::currentRouteName() == 'student.timeline' ? 'bg-menu' : '' }}"
                         href="{{ route('student.timeline') }}">
                         <i class="menu-icon bi bi-calendar-week me-0 me-md-2"></i>
-                        <span class="d-none d-md-inline-block">Jadwal PPDB</span>
-                        <small class="d-block d-md-none ">Jadwal PPDB</small></a>
+                        <span class="d-none d-md-inline-block">Jadwal SPMB</span>
+                        <small class="d-block d-md-none ">Jadwal SPMB</small></a>
                 </li>
                 @if ($status === 'diterima' || $status === 'diterima_catatan')
                     <li class="nav-item my-0 my-md-1 mx-md-0 mx-1">
